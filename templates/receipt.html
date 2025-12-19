@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fee Receipt</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    body { background:#f8f9fa; }
+    .receipt-box {
+        max-width: 700px;
+        margin: auto;
+        background: #fff;
+        padding: 30px;
+        border: 1px dashed #333;
+    }
+    .school-title {
+        font-weight: bold;
+        font-size: 26px;
+    }
+</style>
+</head>
+<body>
+
+<div class="receipt-box mt-5">
+    <div class="text-center mb-3">
+        <div class="school-title">{{ data.school_name }}</div>
+        <small>{{ data.school_address }}</small>
+    </div>
+
+    <hr>
+
+    <div class="row mb-2">
+        <div class="col">Receipt No: <b>{{ data.receipt_no }}</b></div>
+        <div class="col text-end">Date: <b>{{ data.date }}</b></div>
+    </div>
+
+    <table class="table table-bordered mt-3">
+        <tr>
+            <th>Student Name</th>
+            <td>{{ data.student_name }}</td>
+        </tr>
+        <tr>
+            <th>Class</th>
+            <td>{{ data.class }}</td>
+        </tr>
+        <tr>
+            <th>Parent Name</th>
+            <td>{{ data.parent_name }}</td>
+        </tr>
+        <tr>
+            <th>Phone</th>
+            <td>{{ data.phone }}</td>
+        </tr>
+    </table>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Total Fee</th>
+            <td>₹ {{ data.total_fee }}</td>
+        </tr>
+        <tr>
+            <th>Fee Paid</th>
+            <td>₹ {{ data.fee_paid }}</td>
+        </tr>
+        <tr>
+            <th>Due Amount</th>
+            <td class="text-danger">₹ {{ data.due_amount }}</td>
+        </tr>
+        <tr>
+            <th>Payment Mode</th>
+            <td>{{ data.payment_mode }}</td>
+        </tr>
+    </table>
+
+    <div class="row mt-4">
+        <div class="col">
+            <p>Authorized Signature</p>
+            <br>
+            ______________________
+        </div>
+        <div class="col text-end">
+            <button onclick="window.print()" class="btn btn-primary">
+                Print Receipt
+            </button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
